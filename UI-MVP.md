@@ -66,4 +66,18 @@
 
 ## 목업 원본
 
-이미지는 HTML 로 그린 뒤 headless Chrome 으로 내보냈습니다. 화면을 고칠 일이 생기면 HTML 을 수정하고 다시 내보냅니다.
+이미지는 HTML 로 그린 뒤 headless Chrome 으로 내보냈습니다. 원본은 이 위키 저장소의 `mockup/ui-mvp.html` 입니다.
+
+화면을 고칠 때는 HTML 을 수정하고 아래 명령으로 다시 내보냅니다.
+
+```bash
+git clone https://github.com/f-lab-edu/chemi_log.wiki.git
+cd chemi_log.wiki
+
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+  --screenshot=images/ui-mvp.png --window-size=1868,2412 \
+  "file://$PWD/mockup/ui-mvp.html"
+```
+
+`--window-size` 는 캔버스 크기에 맞춘 값입니다. 화면을 추가해서 캔버스가 커지면 이 값도 함께 키워야 합니다. 작으면 잘리고 크면 아래에 빈 배경이 남습니다.
